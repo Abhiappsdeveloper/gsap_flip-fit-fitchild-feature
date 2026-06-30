@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Flip.fit() fitChild feature</title>
+    <link href='//fonts.googleapis.com/css?family=Signika+Negative:300,400,600' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="https://public.codepenassets.com/css/normalize-5.0.0.min.css">
+    <link rel='stylesheet' href='https://codepen.io/GreenSock/pen/wvZQKQP.css'>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://public.codepenassets.com/js/prefixfree-1.0.7.min.js"></script>
+
+</head>
+
+<body>
+    <header>
+        <button class="button">Flip.fit() - fit child</button>
+    </header>
+
+    <div class="boxes">
+
+        <div class="target"></div>
+
+        <div class="container">
+            container
+            <div class="child1">child1
+            </div>
+            <div class="child2">child2
+            </div>
+        </div>
+    </div>
+    <script src='https://assets.codepen.io/16327/gsap-latest-beta.min.js'></script>
+    <script src='https://assets.codepen.io/16327/Flip.min.js'></script>
+    <script>
+        gsap.registerPlugin(Flip);
+
+        gsap.to(".container", { rotation: 25 });
+        gsap.to(".target", { scale: 1.2, rotation: -18, x: 60, y: 60 });
+
+        document.querySelector("button").addEventListener("click", () => {
+            Flip.fit(".container", ".target", {
+                fitChild: ".child1",
+                scale: true,
+                duration: 2,
+                ease: "power1.inOut"
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
